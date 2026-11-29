@@ -38,19 +38,20 @@ set(SOURCES_FILES
 add_executable(simulated_tdlas  ${SOURCES_FILES})
 
 
-ament_target_dependencies(simulated_tdlas
-    rclcpp
-    olfaction_msgs
-    visualization_msgs
-    geometry_msgs
-    tf2
-    tf2_ros
-    tf2_geometry_msgs
-    gaden_common
-    gaden_player
-    gaden_environment
-    gaden_msgs
-) 
+# ament_target_dependencies was removed in Lyrical; link the exported targets directly
+target_link_libraries(simulated_tdlas
+    rclcpp::rclcpp
+    ${olfaction_msgs_TARGETS}
+    ${visualization_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    tf2::tf2
+    tf2_ros::tf2_ros
+    tf2_geometry_msgs::tf2_geometry_msgs
+    ${gaden_common_LIBRARIES}
+    ${gaden_msgs_TARGETS}
+)
+target_include_directories(simulated_tdlas PRIVATE ${gaden_common_INCLUDE_DIRS})
+target_compile_definitions(simulated_tdlas PRIVATE ${gaden_common_DEFINITIONS}) 
 
 
 install(

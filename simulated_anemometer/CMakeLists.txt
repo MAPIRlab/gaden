@@ -31,18 +31,20 @@ include_directories(include)
 
 add_executable(simulated_anemometer src/fake_anemometer.cpp)
 
-ament_target_dependencies(simulated_anemometer
-    rclcpp
-    olfaction_msgs
-    visualization_msgs
-    geometry_msgs
-    tf2
-    tf2_ros
-    tf2_geometry_msgs
-    gaden_player
-    gaden_common
-    gaden_msgs
-) 
+# ament_target_dependencies was removed in Lyrical; link the exported targets directly
+target_link_libraries(simulated_anemometer
+    rclcpp::rclcpp
+    ${olfaction_msgs_TARGETS}
+    ${visualization_msgs_TARGETS}
+    ${geometry_msgs_TARGETS}
+    tf2::tf2
+    tf2_ros::tf2_ros
+    tf2_geometry_msgs::tf2_geometry_msgs
+    ${gaden_common_LIBRARIES}
+    ${gaden_msgs_TARGETS}
+)
+target_include_directories(simulated_anemometer PRIVATE ${gaden_common_INCLUDE_DIRS})
+target_compile_definitions(simulated_anemometer PRIVATE ${gaden_common_DEFINITIONS}) 
 
 install(
   TARGETS simulated_anemometer
