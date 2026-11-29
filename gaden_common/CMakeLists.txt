@@ -9,9 +9,14 @@ find_package(visualization_msgs REQUIRED)
 
 # Compile the backend (gaden_core) library
 #--------------------------------------------------------
+# Lyrical's ament_cmake defaults BUILD_SHARED_LIBS to ON, which makes the bundled yaml-cpp a
+# shared libyaml-cpp.so.0.8 that downstream links resolve to the (ABI-different) system copy.
+# Keep it static inside libgaden, as on Jazzy.
+set(YAML_BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 add_subdirectory(third_party/gaden_core)
 target_compile_definitions(gaden PUBLIC GADEN_ROS=1) # to make sure rclcpp is used for logging
-ament_target_dependencies(gaden rclcpp std_msgs visualization_msgs)
+# ament_target_dependencies was removed in Lyrical; link the exported targets directly
+target_link_libraries(gaden rclcpp::rclcpp ${std_msgs_TARGETS} ${visualization_msgs_TARGETS})
 
 # Optional! You can comment out this line to disable compilation of the gaden_gui executable
 #--------------------------------------------------------
